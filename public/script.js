@@ -1827,8 +1827,8 @@ function displayBookings(bookings) {
             <div class="booking-header">
                 <div class="booking-info">
                     <h4>${booking.name}</h4>
-                    <p>📞 ${booking.phone} ${booking.email ? `• 📧 ${booking.email}` : ''}</p>
-                    <p>📅 Booked: ${formatDate(booking.created_at)}</p>
+                    <p>${booking.phone} ${booking.email ? ` · ${booking.email}` : ''}</p>
+                    <p>Booked: ${formatDate(booking.created_at)}</p>
                 </div>
                 <div class="booking-header-actions">
                     <span class="booking-status status-${booking.status}">${booking.status}</span>
@@ -1840,19 +1840,19 @@ function displayBookings(bookings) {
             
             <div class="booking-details">
                 <div class="detail-item">
-                    <span class="detail-icon">🏢</span>
+                    <span class="detail-icon">Facility</span>
                     <span class="detail-text">${booking.facility}</span>
                 </div>
                 <div class="detail-item">
-                    <span class="detail-icon">🚐</span>
-                    <span class="detail-text"><strong>Visit Date:</strong> ${formatDate(booking.visit_date)}</span>
+                    <span class="detail-icon">Visit date</span>
+                    <span class="detail-text">${formatDate(booking.visit_date)}</span>
                 </div>
                 <div class="detail-item">
-                    <span class="detail-icon">📍</span>
+                    <span class="detail-icon">Pickup</span>
                     <span class="detail-text">${booking.pickup_location}</span>
                 </div>
                 <div class="detail-item">
-                    <span class="detail-icon">👥</span>
+                    <span class="detail-icon">Travelers</span>
                     <span class="detail-text">${
                         booking.adults ?
                         `${booking.adults} Adult(s)${(booking.children && booking.children > 0) ? `, ${booking.children} Child(ren)` : ''}` :
@@ -1861,11 +1861,11 @@ function displayBookings(bookings) {
                 </div>
                 ${booking.payment_status ? `
                 <div class="detail-item">
-                    <span class="detail-icon">💳</span>
+                    <span class="detail-icon">Deposit</span>
                     <span class="detail-text">
-                        <strong>Payment:</strong>
+
                         ${booking.payment_status === 'succeeded' ?
-                            `<span style="color: #28a745;">✅ Deposit Paid: $${(booking.payment_amount / 100).toFixed(2)}</span>
+                            `<span style="color: #28a745;">Paid: $${(booking.payment_amount / 100).toFixed(2)}</span>
                              ${booking.total_cost ? `<br><small style="color:#555;">Trip Total: $${parseFloat(booking.total_cost).toFixed(2)} &nbsp;|&nbsp; Balance Due on Trip: $${parseFloat(booking.balance_due || 0).toFixed(2)}</small>` : ''}` :
                             `<span style="color: #ffc107;">${booking.payment_status}</span>`
                         }
@@ -1877,29 +1877,29 @@ function displayBookings(bookings) {
             ${booking.status === 'pending' ? `
                 <div class="booking-actions">
                     <button class="confirm-booking-btn" onclick="showBookingActionModal(${booking.id}, 'confirm')">
-                        ✅ Confirm Booking
+                        Confirm booking
                     </button>
                     <button class="reject-booking-btn" onclick="showBookingActionModal(${booking.id}, 'reject')">
-                        ❌ Reject Booking
+                        Reject booking
                     </button>
                 </div>
             ` : ''}
             
             ${booking.confirmed_at ? `
                 <p style="color: #28a745; font-size: 0.9rem; margin-top: 0.5rem;">
-                    ✅ Confirmed: ${formatDate(booking.confirmed_at)}
+                    Confirmed: ${formatDate(booking.confirmed_at)}
                 </p>
             ` : ''}
 
             ${booking.checked_in_at ? `
                 <p style="color: #007bff; font-size: 0.9rem; margin-top: 0.5rem; font-weight: bold;">
-                    ✅ Checked In: ${formatDate(booking.checked_in_at)}
+                    Checked in: ${formatDate(booking.checked_in_at)}
                 </p>
             ` : ''}
 
             ${booking.notes ? `
                 <p style="color: #6c757d; font-size: 0.9rem; margin-top: 0.5rem;">
-                    📝 Notes: ${booking.notes}
+                    Notes: ${booking.notes}
                 </p>
             ` : ''}
         </div>

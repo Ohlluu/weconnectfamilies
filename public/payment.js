@@ -112,7 +112,7 @@ async function mountPaymentElement(clientSecret) {
         appearance: {
             theme: 'stripe',
             variables: {
-                colorPrimary: '#2c5282',
+                colorPrimary: '#087f83',
                 colorBackground: '#ffffff',
                 colorText: '#1a202c',
                 colorDanger: '#dc3545',
@@ -122,10 +122,10 @@ async function mountPaymentElement(clientSecret) {
             },
             rules: {
                 '.Tab': { border: '1px solid #e2e8f0', boxShadow: 'none' },
-                '.Tab:hover': { color: '#2c5282' },
-                '.Tab--selected': { borderColor: '#2c5282', boxShadow: '0 0 0 2px #2c5282' },
+                '.Tab:hover': { color: '#087f83' },
+                '.Tab--selected': { borderColor: '#087f83', boxShadow: '0 0 0 2px #087f83' },
                 '.Input': { border: '1px solid #e2e8f0', boxShadow: 'none' },
-                '.Input:focus': { border: '1px solid #2c5282', boxShadow: '0 0 0 2px rgba(44,82,130,0.15)' },
+                '.Input:focus': { border: '1px solid #087f83', boxShadow: '0 0 0 2px rgba(13,183,187,0.15)' },
             }
         }
     });

@@ -203,6 +203,7 @@
     </script>
 
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="ui-refresh.css">
 
     <!-- Stripe.js -->
     <script src="https://js.stripe.com/v3/"></script>
@@ -234,6 +235,7 @@
     <section id="home" class="hero">
         <div class="hero-container">
             <div class="hero-content">
+                <p class="eyebrow hero-eyebrow">New York State · Family transportation</p>
                 <h1 class="hero-title">Connecting Families <span class="highlight">Since 2014</span></h1>
                 <div class="hero-spanish-notice">
                     <strong>Hablamos Español</strong> - WE speak Spanish! Call (347) 967-6711
@@ -269,7 +271,7 @@
         <div class="container">
             <div class="section-header">
                 <h2>Book Your Transportation</h2>
-                <p>Simple, fast booking process</p>
+                <p>Choose your facility and reserve your seats.</p>
             </div>
             
             <div class="booking-container">
@@ -278,21 +280,24 @@
                      the required attributes do, and scroll the customer to the problem)
                      never fired. Validation is handled entirely by validateBookingForm. -->
                 <form id="booking-form" class="booking-form" novalidate>
+                    <div class="booking-intro"><span class="eyebrow">Your next visit</span><h3>Let’s plan your trip.</h3><p>Tell us who’s traveling and where you’re headed.</p></div>
+                    <fieldset class="booking-fieldset"><legend><span class="section-number">01</span> Your details</legend>
+                    <p class="fieldset-description">The best way to reach you about your trip.</p>
                     <div class="form-row">
                         <div class="form-group">
                             <label for="name">Full Name</label>
-                            <input type="text" id="name" name="name" required>
+                            <input type="text" id="name" name="name" autocomplete="name" placeholder="First and last name" required>
                         </div>
                         <div class="form-group">
                             <label for="phone">Phone Number</label>
-                            <input type="tel" id="phone" name="phone" required>
+                            <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="(555) 123-4567" required>
                         </div>
                     </div>
                     
-                    <div class="form-row">
+                    <div class="form-row traveler-row">
                         <div class="form-group">
-                            <label for="email">Email Address</label>
-                            <input type="email" id="email" name="email">
+                            <label for="email">Email Address <span class="optional-label">Optional</span></label>
+                            <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com">
                         </div>
                         <div class="form-group">
                             <label for="adults">Adults (10+ years) *</label>
@@ -323,6 +328,9 @@
                         </div>
                     </div>
                     
+                    </fieldset>
+                    <fieldset class="booking-fieldset"><legend><span class="section-number">02</span> Trip details</legend>
+                    <p class="fieldset-description">Choose your destination, visit date, and pickup.</p>
                     <div class="form-row">
                         <div class="form-group">
                             <label for="facility">Select Facility</label>
@@ -351,9 +359,9 @@
                             </select>
                         </div>
                         <div class="form-group">
-                            <label for="visit-date">Visit Date <span class="weekend-only">📅 Weekends Only</span></label>
+                            <label for="visit-date">Visit Date <span class="weekend-only">Weekends &amp; holidays</span></label>
                             <input type="date" id="visit-date" name="visit-date" required>
-                            <small class="date-helper">⚠️ Important: WE provide transportation services on Saturdays, Sundays, and federal holidays. Invalid dates will be automatically cleared.</small>
+                            <small class="date-helper">Trips run Saturdays, Sundays, and federal holidays. Please select an available travel date.</small>
                         </div>
                     </div>
 
@@ -369,10 +377,11 @@
                         </div>
                     </div>
 
+                    </fieldset>
                     <!-- Price Calculator -->
                     <div id="price-calculator" class="price-calculator" style="display: none;">
                         <div class="calculator-header">
-                            <h3>📊 Your Trip Contribution</h3>
+                            <h3>Your trip contribution</h3>
                         </div>
                         <div class="calculator-content">
                             <div class="price-row">
@@ -436,7 +445,7 @@
 
                     <!-- Payment Section -->
                     <div class="payment-section">
-                        <h3 class="payment-heading">💳 Secure Your Deposit</h3>
+                        <h3 class="payment-heading">Secure your deposit</h3>
                         <p class="payment-description">A deposit of $20 per seat is required to confirm your booking. The deposit will be credited toward your total transportation contribution.</p>
                         <p class="payment-refund-notice">⚠️ <strong>Deposits are non-refundable & non-transferable under any and all circumstances. No exceptions.</strong></p>
 
@@ -483,14 +492,17 @@
 
                 <!-- Check-in Box -->
                 <div class="checkin-box" id="check-in-section">
-                    <h3>Already Booked?</h3>
+                    <span class="eyebrow">Travel day</span>
+                    <h3>Already booked?</h3>
                     <p>Check in for your scheduled trip</p>
                     <form id="checkin-form" class="checkin-form">
                         <div class="checkin-input-group">
+                            <label for="checkin-name" class="checkin-label">Name on your booking</label>
                             <input type="text" id="checkin-name" name="checkin-name" placeholder="Enter Your Full Name" required>
                             <button type="submit" class="btn btn-secondary">Check In</button>
                         </div>
                     </form>
+                    <div class="booking-help"><span class="eyebrow">Questions about your trip</span><p>Questions before you book? We’re here.</p><a href="tel:6462262433">(646) 226-2433 <span aria-hidden="true">↗</span></a><p class="spanish-help">Hablamos Español<br><a href="tel:3479676711">(347) 967-6711</a></p></div>
                 </div>
             </div>
         </div>
@@ -1410,11 +1422,11 @@
         <div class="modal-content admin-modal-content">
             <span class="modal-close admin-login-close">&times;</span>
             <div class="admin-login-form">
-                <h2>🔐 Admin Login</h2>
+                <span class="eyebrow">WE Connect Families</span><h2>Welcome back.</h2>
                 <p>Enter admin password to access booking management</p>
                 <form id="admin-login-form">
-                    <input type="password" id="admin-password" placeholder="Admin Password" required>
-                    <button type="submit">Login</button>
+                    <label for="admin-password" class="admin-password-label">Admin password</label><input type="password" id="admin-password" autocomplete="current-password" placeholder="Enter your password" required>
+                    <button type="submit">Sign in <span aria-hidden="true">→</span></button>
                 </form>
                 <div id="admin-login-error" class="error-message" style="display: none;"></div>
             </div>
@@ -1426,17 +1438,17 @@
         <div class="modal-content admin-dashboard-content">
             <div class="admin-header">
                 <div class="admin-title">
-                    <h2>📊 Admin Dashboard</h2>
+                    <span class="eyebrow">WE Connect Families / Operations</span><h2>Booking overview</h2>
                     <div class="admin-stats" id="admin-stats">
-                        <span class="stat-item">Total: <span id="stat-total">-</span></span>
-                        <span class="stat-item">Pending: <span id="stat-pending">-</span></span>
-                        <span class="stat-item">Confirmed: <span id="stat-confirmed">-</span></span>
+                        <span class="stat-item"><span class="stat-caption">Total bookings</span><span id="stat-total">-</span></span>
+                        <span class="stat-item"><span class="stat-caption">Awaiting review</span><span id="stat-pending">-</span></span>
+                        <span class="stat-item"><span class="stat-caption">Confirmed trips</span><span id="stat-confirmed">-</span></span>
                     </div>
                 </div>
                 <div class="admin-actions">
-                    <button id="print-bookings" class="print-btn">📄 Print Filtered</button>
-                    <button id="refresh-bookings" class="refresh-btn">🔄 Refresh</button>
-                    <button id="admin-logout" class="logout-btn">🚪 Logout</button>
+                    <button id="print-bookings" class="print-btn">Print bookings</button>
+                    <button id="refresh-bookings" class="refresh-btn">Refresh</button>
+                    <button id="admin-logout" class="logout-btn">Sign out</button>
                 </div>
             </div>
 
@@ -1446,13 +1458,13 @@
                         <button class="filter-btn active" data-status="all">All Bookings</button>
                         <button class="filter-btn" data-status="pending">Pending</button>
                         <button class="filter-btn" data-status="confirmed">Confirmed</button>
-                        <button class="filter-btn" data-status="checked-in">✅ Checked In</button>
+                        <button class="filter-btn" data-status="checked-in">Checked in</button>
                         <button class="filter-btn" data-status="rejected">Rejected</button>
                     </div>
 
                     <div class="bookings-date-filters">
                         <div class="date-filter-row">
-                            <span class="filter-label">🚐 Filter by Visit Date:</span>
+                            <label for="visit-date-filter" class="filter-label">Visit date</label>
                             <div class="date-picker-container">
                                 <input type="date" id="visit-date-filter" class="visit-date-picker" placeholder="Select visit date...">
                                 <button class="clear-date-btn" id="clear-date-filter" title="Clear date filter">✕</button>
